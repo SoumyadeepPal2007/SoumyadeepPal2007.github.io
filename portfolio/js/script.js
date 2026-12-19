@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initClipboard();
   initCopyrightYear();
   initDocuments();
+  initGitHubActivity();
   initVideoModal();
   initProjectModals();
   initNormalMode();
@@ -1251,6 +1252,20 @@ const documentsConfig = [
     description:      'B.Tech IT resume featuring core programming in C, C++, Java, and Python, academic credentials, and software projects.'
   },
   {
+    id:               'doc-business-card',
+    title:            'Official Business Card',
+    type:             'image',
+    category:         'Personal Identity',
+    url:              'assets/images/business_card.jpg',
+    thumbnail:        'assets/images/business_card.jpg',
+    badge:            'High-Res Card',
+    typeLabel:        'JPG Image',
+    viewText:         'View Card',
+    download:         true,
+    downloadFilename: 'Soumyadeep_Pal_Business_Card.jpg',
+    description:      'Digital business card with profile photo, IEM Kolkata batch 2025–2029, contact details, social links, and portfolio QR code.'
+  },
+  {
     id:          'doc-gdrive-1',
     title:       'Academic Certificate & Credential',
     type:        'pdf',
@@ -1288,39 +1303,159 @@ const documentsConfig = [
   }
 ];
 
+function openFairMatchModal() {
+  const modal = document.getElementById('fairmatch-modal');
+  if (!modal) return;
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeFairMatchModal() {
+  const modal = document.getElementById('fairmatch-modal');
+  if (!modal) return;
+  modal.hidden = true;
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('click', e => {
+  const modal = document.getElementById('fairmatch-modal');
+  if (modal && !modal.hidden && e.target === modal) {
+    closeFairMatchModal();
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeFairMatchModal();
+  }
+});
+
+async function initGitHubActivity() {
+  const reposContainer = document.getElementById('gh-repos-container');
+  const repoCountEl = document.getElementById('gh-repo-count');
+  const followersEl = document.getElementById('gh-followers-count');
+  const topLangEl = document.getElementById('gh-top-lang');
+  if (!reposContainer) return;
+
+  // Avoid running twice if already initialized
+  if (reposContainer.dataset.ghInitialized === 'true') return;
+  reposContainer.dataset.ghInitialized = 'true';
+
+  const ghHeaders = { 'Accept': 'application/vnd.github+json' };
+  const fallbackHtml = `
+    <div class="gh-status-message">
+      Unable to load live GitHub activity right now (API rate limit or network issue). View all repositories directly on
+      <a href="https://github.com/SoumyadeepPal2007" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">github.com/SoumyadeepPal2007</a>.
+    </div>
+  `;
+
+  reposContainer.innerHTML = '<div class="gh-status-message">Loading live GitHub activity&hellip;</div>';
+
+  // 1. Fetch public profile stats independently
+  try {
+    const userRes = await fetch('https://api.github.com/users/SoumyadeepPal2007', { headers: ghHeaders });
+    if (!userRes.ok) throw new Error(`User API ${userRes.status}`);
+    const user = await userRes.json();
+
+    if (repoCountEl) {
+      repoCountEl.textContent = typeof user.public_repos === 'number' ? user.public_repos : 'N/A';
+    }
+    if (followersEl) {
+      followersEl.textContent = typeof user.followers === 'number' ? user.followers : 'N/A';
+    }
+  } catch (userErr) {
+    console.warn('GitHub user stats unavailable:', userErr);
+    if (repoCountEl) repoCountEl.textContent = 'N/A';
+    if (followersEl) followersEl.textContent = 'N/A';
+  }
+
+  // 2. Fetch recently updated public repositories independently
+  try {
+    const reposRes = await fetch('https://api.github.com/users/SoumyadeepPal2007/repos?sort=updated&per_page=6', { headers: ghHeaders });
+    if (!reposRes.ok) throw new Error(`Repos API ${reposRes.status}`);
+    const repos = await reposRes.json();
+
+    if (!Array.isArray(repos) || repos.length === 0) {
+      if (topLangEl) topLangEl.textContent = 'N/A';
+      reposContainer.innerHTML = '<div class="gh-status-message">No public repositories found right now.</div>';
+      return;
+    }
+
+    const langCounts = {};
+    repos.forEach(r => {
+      if (r.language) {
+        langCounts[r.language] = (langCounts[r.language] || 0) + 1;
+      }
+    });
+    const topLang = Object.entries(langCounts).sort((a, b) => b[1] - a[1])[0];
+    if (topLangEl) {
+      topLangEl.textContent = topLang ? topLang[0] : 'N/A';
+    }
+
+    reposContainer.innerHTML = repos.map(repo => {
+      const updated = repo.updated_at
+        ? new Date(repo.updated_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+        : 'Recently updated';
+      const desc = repo.description ? repo.description : 'Public repository on GitHub.';
+      const langBadge = repo.language ? `<span class="gh-lang-badge">${repo.language}</span>` : '';
+
+      return `
+        <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="gh-repo-card">
+          <div class="gh-repo-header">
+            <h3 class="gh-repo-name">${repo.name}</h3>
+            ${langBadge}
+          </div>
+          <p class="gh-repo-desc">${desc}</p>
+          <div class="gh-repo-meta">
+            <span>Updated ${updated}</span>
+            <span>&#9733; ${repo.stargazers_count || 0}</span>
+          </div>
+        </a>
+      `;
+    }).join('');
+  } catch (reposErr) {
+    console.warn('GitHub repos unavailable:', reposErr);
+    if (topLangEl) topLangEl.textContent = 'N/A';
+    reposContainer.innerHTML = fallbackHtml;
+  }
+}
+
+if (document.readyState !== 'loading') {
+  initGitHubActivity();
+}
+
+function openSuggestImprovement(projectName) {
+  const contactSection = document.getElementById('contact');
+  if (contactSection) {
+    contactSection.scrollIntoView({ behavior: 'smooth' });
+  }
+  setTimeout(() => {
+    const emailPanelBtn = document.getElementById('contact-choice-email') || document.querySelector('[data-contact-panel="email"]');
+    if (emailPanelBtn && typeof emailPanelBtn.click === 'function') {
+      emailPanelBtn.click();
+    }
+    const subjectInput = document.getElementById('contact-subject') || document.querySelector('input[name="subject"]');
+    if (subjectInput && !subjectInput.value.trim()) {
+      subjectInput.value = `Improvement Suggestion for ${projectName}`;
+    }
+    const messageInput = document.getElementById('contact-message') || document.querySelector('#contact textarea');
+    if (messageInput) {
+      messageInput.focus();
+    }
+  }, 450);
+}
+
 function initDocuments() {
   const container = document.getElementById('documents-grid');
   if (!container) return;
 
-  container.innerHTML = `
-    <div class="documents-coming-soon-card reveal">
-      <div class="docs-soon-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-          <polyline points="14 2 14 8 20 8"></polyline>
-          <line x1="12" y1="18" x2="12" y2="12"></line>
-          <polyline points="9 15 12 12 15 15"></polyline>
-        </svg>
-      </div>
-      <div class="docs-soon-badge">Coming Soon</div>
-      <h3 class="docs-soon-title">Documents Uploading Soon</h3>
-      <p class="docs-soon-desc">
-        Verified academic transcripts, NPTEL IIT certifications, and technical credentials are being scanned and prepared for public viewing. Check back shortly or request credentials directly.
-      </p>
-      <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
-        <a href="#contact" class="btn btn-primary" style="padding:0.6rem 1.4rem;font-size:0.88rem;">
-          <span>Request via Contact</span>
-        </a>
-        <a href="personal-message.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:0.6rem 1.4rem;font-size:0.88rem;">
-          <span>Send Personal Inquiry</span>
-        </a>
-      </div>
-    </div>
-  `;
-  return;
-
-  // Legacy config retained for reference
   container.innerHTML = documentsConfig.map(doc => {
+    const previewHtml = doc.thumbnail
+      ? `<div class="document-preview-thumb">
+           <img src="${doc.thumbnail}" alt="${doc.title} preview" loading="lazy">
+         </div>`
+      : '';
+
     const downloadHtml = doc.download
       ? `<a href="${doc.url}" download="${doc.downloadFilename || ''}"
             class="btn-download-doc" title="Download Document" aria-label="Download ${doc.title}">
@@ -1345,6 +1480,7 @@ function initDocuments() {
             <span class="document-badge">${doc.badge}</span>
           </div>
         </div>
+        ${previewHtml}
         <div class="document-category">${doc.category}</div>
         <h3 class="document-title">${doc.title}</h3>
         <p class="document-desc">${doc.description}</p>
