@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Documents | Soumyadeep Pal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #070a13;
+      --bg-card: #0f172a;
+      --bg-surface: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-purple: #818cf8;
+      --accent-gold: #fbbf24;
+      --accent-red: #ef4444;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-gold));
+    }
+
+    .brand-monogram {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .notice-box {
+      padding: 1.5rem;
+      background: var(--bg-surface);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+    }
+
+    .notice-box p {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .gate-form {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .pw-input {
+      width: 100%;
+      padding: 0.75rem 3rem 0.75rem 1rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .pw-input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .err-msg {
+      color: #fca5a5;
+      font-size: 0.84rem;
+      display: none;
+    }
+
+    .btn-primary {
+      padding: 0.8rem 1.4rem;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .link-btn {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .link-btn:hover { color: var(--accent-blue); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand-monogram">SP</div>
+    <h1>Personal Documents</h1>
+    <p class="subtitle">Protected personal documents section</p>
+
+    <!-- Gate (shown if opened directly without shared session) -->
+    <form id="direct-gate-form" class="gate-form" novalidate>
+      <label for="direct-pw" style="font-size:0.86rem;font-weight:600;">Enter Password</label>
+      <div class="input-wrap">
+        <input type="password" id="direct-pw" class="pw-input" placeholder="Enter password" autocomplete="off">
+        <button type="button" class="pw-toggle" id="direct-pw-toggle">Show</button>
+      </div>
+      <div class="err-msg" id="direct-pw-err">Incorrect password. Please try again.</div>
+      <button type="submit" class="btn-primary">Unlock Access</button>
+    </form>
+
+    <!-- Unlocked content -->
+    <div id="unlocked-content" class="hidden">
+      <div class="notice-box" style="text-align:left;">
+        <div style="display:inline-block;padding:0.25rem 0.65rem;border-radius:9999px;font-size:0.75rem;font-weight:700;background:rgba(251,191,36,0.14);color:#fbbf24;border:1px solid rgba(251,191,36,0.35);margin-bottom:0.6rem;">4 Courses Completed</div>
+        <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:0.5rem;color:var(--text-primary);">AI &amp; Machine Learning &mdash; Professional Certificates</h2>
+        <ul style="margin:0 0 1rem;padding-left:1.2rem;color:var(--text-secondary);font-size:0.88rem;line-height:1.65;">
+          <li>Introduction to AI and Machine Learning &mdash; LearnKartS</li>
+          <li>Microsoft AI and ML Engineering &mdash; 5-Course Completion Certificate</li>
+          <li>Google AI Essentials &mdash; 5-Course Completion Certificate</li>
+          <li>Machine Learning Basics &mdash; Sungkyunkwan University</li>
+        </ul>
+        <a href="https://drive.google.com/file/d/1PbZr9T5cGP4ExZCm5pRnxst6j1R4qdGV/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:inline-block;text-decoration:none;font-size:0.86rem;padding:0.65rem 1.2rem;">
+          Check All 4 Certificates
+        </a>
+      </div>
+      <div class="notice-box">
+        <p>Will be uploading soon based on Requirement.</p>
+      </div>
+      <div class="actions">
+        <a href="personal-message.html" class="link-btn">Go to Personal Use Only &rarr;</a>
+        <a href="index.html" class="link-btn">&larr; Return to Portfolio</a>
+      </div>
+    </div>
+
+    <div id="gate-back-link" style="margin-top:1.25rem;">
+      <a href="index.html" class="link-btn">&larr; Return to Portfolio</a>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const SESSION_KEY = 'personal-access-unlocked';
+      const EXPECTED_PW = '2007';
+      const gateForm = document.getElementById('direct-gate-form');
+      const content = document.getElementById('unlocked-content');
+      const gateBack = document.getElementById('gate-back-link');
+      const pwInput = document.getElementById('direct-pw');
+      const pwToggle = document.getElementById('direct-pw-toggle');
+      const errMsg = document.getElementById('direct-pw-err');
+
+      function showContent() {
+        gateForm.classList.add('hidden');
+        gateBack.classList.add('hidden');
+        content.classList.remove('hidden');
+      }
+
+      if (sessionStorage.getItem(SESSION_KEY) === 'true') {
+        showContent();
+      }
+
+      pwToggle.addEventListener('click', () => {
+        const isHidden = pwInput.type === 'password';
+        pwInput.type = isHidden ? 'text' : 'password';
+        pwToggle.textContent = isHidden ? 'Hide' : 'Show';
+      });
+
+      gateForm.addEventListener('submit', e => {
+        e.preventDefault();
+        if (pwInput.value === EXPECTED_PW) {
+          sessionStorage.setItem(SESSION_KEY, 'true');
+          errMsg.style.display = 'none';
+          showContent();
+        } else {
+          errMsg.style.display = 'block';
+          pwInput.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

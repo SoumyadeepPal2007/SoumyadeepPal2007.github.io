@@ -1092,47 +1092,6 @@
         </div>
       </section>
 
-      <!-- SECTION 4.5: LIVE GITHUB ACTIVITY -->
-      <section class="github-activity" id="github-activity">
-        <div class="container">
-          <div class="section-header reveal">
-            <div class="section-badge">Open Source Pulse</div>
-            <h2 class="section-title">Live GitHub <span class="gradient-text">Activity</span></h2>
-            <p class="section-description">
-              Real-time public repository statistics and recent updates fetched directly from GitHub.
-            </p>
-          </div>
-
-          <div class="gh-stats-row" id="gh-stats-row">
-            <div class="gh-stat-card">
-              <span class="gh-stat-value" id="gh-repo-count">&mdash;</span>
-              <span class="gh-stat-label">Public Repositories</span>
-            </div>
-            <div class="gh-stat-card">
-              <span class="gh-stat-value" id="gh-followers-count">&mdash;</span>
-              <span class="gh-stat-label">Followers</span>
-            </div>
-            <div class="gh-stat-card">
-              <span class="gh-stat-value" id="gh-top-lang">&mdash;</span>
-              <span class="gh-stat-label">Primary Language</span>
-            </div>
-          </div>
-
-          <div id="gh-repos-container" class="gh-repos-grid">
-            <div class="gh-status-message">Loading live GitHub activity&hellip;</div>
-          </div>
-
-          <div class="gh-footer-action">
-            <a href="https://github.com/SoumyadeepPal2007" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-              </svg>
-              <span>View Full GitHub Profile</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
       <!-- SECTION 5: ACHIEVEMENTS -->
       <section class="achievements section-alt" id="achievements">
         <div class="container">
@@ -1509,14 +1468,21 @@
             </form>
           </div>
 
-          <!-- Send Me a Personal Message CTA (Normal Mode Only) -->
-          <div class="personal-msg-container reveal">
-            <a href="personal-message.html" target="_blank" rel="noopener noreferrer" class="btn-personal-message" aria-label="Send Me a Personal Message">
+          <!-- Send Me a Personal Message & Personal Documents CTA (Normal Mode Only) -->
+          <div class="personal-msg-container reveal" style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+            <button type="button" class="btn-personal-message" onclick="openPersonalAccessModal('personal-message.html')" aria-label="Personal Use Only">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
               </svg>
               <span>Personal Use Only</span>
-            </a>
+            </button>
+            <button type="button" class="btn-personal-message" onclick="openPersonalAccessModal('personal-documents.html')" aria-label="Personal Documents">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+              <span>Personal Documents</span>
+            </button>
           </div>
         </div>
       </section>
@@ -1533,31 +1499,33 @@
           </div>
 
           <!-- Documents Grid -->
-          <div class="documents-grid" id="documents-grid">
-            <div class="documents-coming-soon-card reveal">
-              <div class="docs-soon-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="12" y1="18" x2="12" y2="12"></line>
-                  <polyline points="9 15 12 12 15 15"></polyline>
-                </svg>
-              </div>
-              <div class="docs-soon-badge">Coming Soon</div>
-              <h3 class="docs-soon-title">Documents Uploading Soon</h3>
-              <p class="docs-soon-desc">
-                Verified academic transcripts, NPTEL IIT certifications, and technical credentials are being scanned and prepared for public viewing. Check back shortly or request credentials directly.
-              </p>
-              <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
-                <a href="#contact" class="btn btn-primary" style="padding:0.6rem 1.4rem;font-size:0.88rem;">
-                  <span>Request via Contact</span>
-                </a>
-                <a href="personal-message.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:0.6rem 1.4rem;font-size:0.88rem;">
-                  <span>Send Personal Inquiry</span>
-                </a>
-              </div>
+          <div class="documents-grid" id="documents-grid"></div>
+
+          <!-- Directly Rendered AI & ML Certificates Card (Always Visible) -->
+          <div class="documents-coming-soon-card reveal" style="margin-top:1.75rem;text-align:left;max-width:860px;margin-left:auto;margin-right:auto;">
+            <div class="docs-soon-badge" style="margin-bottom:0.65rem;">4 Courses Completed</div>
+            <h3 class="docs-soon-title" style="margin-bottom:0.65rem;">AI &amp; Machine Learning &mdash; Professional Certificates</h3>
+            <p class="docs-soon-desc" style="margin-bottom:1rem;">
+              Successfully completed four professional learning programs covering Artificial Intelligence, Machine Learning fundamentals, AI engineering concepts, and practical machine learning applications.
+            </p>
+            <div style="margin-bottom:1rem;color:var(--text-secondary);font-size:0.93rem;line-height:1.75;">
+              <strong style="color:var(--text-primary);">Certificates Included:</strong>
+              <ul style="margin:0.4rem 0 0;padding-left:1.25rem;">
+                <li>Introduction to AI and Machine Learning &mdash; LearnKartS</li>
+                <li>Microsoft AI and ML Engineering &mdash; 5-Course Completion Certificate</li>
+                <li>Google AI Essentials &mdash; 5-Course Completion Certificate</li>
+                <li>Machine Learning Basics &mdash; Sungkyunkwan University</li>
+              </ul>
+            </div>
+            <div class="docs-verified-badge">&#10003; 4 Certificates &mdash; Checked &amp; Verified</div>
+            <div style="display:flex;justify-content:flex-start;gap:0.75rem;flex-wrap:wrap;">
+              <a href="https://drive.google.com/file/d/1PbZr9T5cGP4ExZCm5pRnxst6j1R4qdGV/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:0.65rem 1.4rem;font-size:0.9rem;">
+                <span>Check All 4 Certificates</span>
+              </a>
             </div>
           </div>
+
+          <p class="docs-nptel-note">NPTEL Certificates &mdash; Uploading Soon</p>
         </div>
       </section>
 
@@ -1641,18 +1609,47 @@
             </button>
           </div>
 
-          <!-- Bottom Elegant "Personal Use Only" Action -->
-          <div class="footer-personal-action">
-            <a href="personal-message.html" target="_blank" rel="noopener noreferrer" class="btn-personal-use-only" aria-label="Personal Use Only">
+          <!-- Bottom Elegant "Personal Use Only" & "Personal Documents" Actions -->
+          <div class="footer-personal-action" style="gap:0.75rem;flex-wrap:wrap;">
+            <button type="button" class="btn-personal-use-only" onclick="openPersonalAccessModal('personal-message.html')" aria-label="Personal Use Only">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               </svg>
               <span>Personal Use Only</span>
-            </a>
+            </button>
+            <button type="button" class="btn-personal-use-only" onclick="openPersonalAccessModal('personal-documents.html')" aria-label="Personal Documents">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+              <span>Personal Documents</span>
+            </button>
           </div>
         </div>
       </footer>
+
+      <!-- Shared Password Modal for Personal Use Only & Personal Documents -->
+      <div class="personal-pw-backdrop" id="personal-access-modal" role="dialog" aria-modal="true" aria-labelledby="personal-access-title" hidden>
+        <div class="personal-pw-dialog">
+          <div class="personal-pw-header">
+            <h3 id="personal-access-title">Protected Access</h3>
+            <button type="button" class="personal-pw-close" onclick="closePersonalAccessModal()" aria-label="Close password modal">&times;</button>
+          </div>
+          <form id="personal-access-form" onsubmit="submitPersonalAccessPassword(event)" novalidate>
+            <p class="personal-pw-desc">Enter the access password to unlock <strong>Personal Use Only</strong> and <strong>Personal Documents</strong> for this session.</p>
+            <div class="personal-pw-input-wrap">
+              <input type="password" id="personal-access-input" class="personal-pw-input" placeholder="Enter password" autocomplete="off">
+              <button type="button" class="personal-pw-toggle" id="personal-access-toggle" onclick="togglePersonalPasswordVisibility()">Show</button>
+            </div>
+            <div class="personal-pw-error" id="personal-access-error" role="alert">Incorrect password. Please try again.</div>
+            <div class="personal-pw-actions">
+              <button type="button" class="btn btn-secondary" onclick="closePersonalAccessModal()" style="padding:0.5rem 1rem;font-size:0.85rem;">Cancel</button>
+              <button type="submit" class="btn btn-primary" style="padding:0.5rem 1.2rem;font-size:0.85rem;">Unlock</button>
+            </div>
+          </form>
+        </div>
+      </div>
     </div>
 
     <!-- ==================================================================

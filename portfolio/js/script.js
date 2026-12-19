@@ -35,7 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initClipboard();
   initCopyrightYear();
   initDocuments();
-  initGitHubActivity();
   initVideoModal();
   initProjectModals();
   initNormalMode();
@@ -1300,6 +1299,18 @@ const documentsConfig = [
     viewText:    'View Certificate',
     download:    false,
     description: 'Verified course completion credential issued by LinkedIn Learning in engineering methodologies.'
+  },
+  {
+    id:          'doc-ai-ml-certs',
+    title:       'AI & Machine Learning — Professional Certificates',
+    type:        'pdf',
+    category:    '4 Courses Completed',
+    url:         'https://drive.google.com/file/d/1PbZr9T5cGP4ExZCm5pRnxst6j1R4qdGV/view?usp=drivesdk',
+    badge:       '4 Courses Completed',
+    typeLabel:   'Google Drive',
+    viewText:    'Check All 4 Certificates',
+    download:    false,
+    description: 'Successfully completed four professional learning programs covering Artificial Intelligence, Machine Learning fundamentals, AI engineering concepts, and practical machine learning applications.<br><br><strong>Certificates Included:</strong><br>&bull; Introduction to AI and Machine Learning — LearnKartS<br>&bull; Microsoft AI and ML Engineering — 5-Course Completion Certificate<br>&bull; Google AI Essentials — 5-Course Completion Certificate<br>&bull; Machine Learning Basics — Sungkyunkwan University<br><span class="docs-verified-badge" style="margin-top:0.75rem;margin-bottom:0;">&#10003; 4 Certificates &mdash; Checked &amp; Verified</span>'
   }
 ];
 
@@ -1327,102 +1338,78 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     closeFairMatchModal();
+    closePersonalAccessModal();
   }
 });
 
-async function initGitHubActivity() {
-  const reposContainer = document.getElementById('gh-repos-container');
-  const repoCountEl = document.getElementById('gh-repo-count');
-  const followersEl = document.getElementById('gh-followers-count');
-  const topLangEl = document.getElementById('gh-top-lang');
-  if (!reposContainer) return;
+// Shared front-end password gate for Personal Use Only & Personal Documents
+// (Client-side gate only — not genuine document security on static hosting)
+let pendingPersonalTarget = null;
+const PERSONAL_ACCESS_KEY = 'personal-access-unlocked';
+const PERSONAL_ACCESS_PW  = '2007';
 
-  // Avoid running twice if already initialized
-  if (reposContainer.dataset.ghInitialized === 'true') return;
-  reposContainer.dataset.ghInitialized = 'true';
-
-  const ghHeaders = { 'Accept': 'application/vnd.github+json' };
-  const fallbackHtml = `
-    <div class="gh-status-message">
-      Unable to load live GitHub activity right now (API rate limit or network issue). View all repositories directly on
-      <a href="https://github.com/SoumyadeepPal2007" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;">github.com/SoumyadeepPal2007</a>.
-    </div>
-  `;
-
-  reposContainer.innerHTML = '<div class="gh-status-message">Loading live GitHub activity&hellip;</div>';
-
-  // 1. Fetch public profile stats independently
-  try {
-    const userRes = await fetch('https://api.github.com/users/SoumyadeepPal2007', { headers: ghHeaders });
-    if (!userRes.ok) throw new Error(`User API ${userRes.status}`);
-    const user = await userRes.json();
-
-    if (repoCountEl) {
-      repoCountEl.textContent = typeof user.public_repos === 'number' ? user.public_repos : 'N/A';
-    }
-    if (followersEl) {
-      followersEl.textContent = typeof user.followers === 'number' ? user.followers : 'N/A';
-    }
-  } catch (userErr) {
-    console.warn('GitHub user stats unavailable:', userErr);
-    if (repoCountEl) repoCountEl.textContent = 'N/A';
-    if (followersEl) followersEl.textContent = 'N/A';
+function openPersonalAccessModal(targetUrl) {
+  if (sessionStorage.getItem(PERSONAL_ACCESS_KEY) === 'true') {
+    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    return;
   }
+  pendingPersonalTarget = targetUrl;
+  const modal = document.getElementById('personal-access-modal');
+  const input = document.getElementById('personal-access-input');
+  const err   = document.getElementById('personal-access-error');
+  const toggle = document.getElementById('personal-access-toggle');
+  if (!modal) return;
+  if (input) { input.value = ''; input.type = 'password'; }
+  if (toggle) toggle.textContent = 'Show';
+  if (err) err.style.display = 'none';
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => input?.focus(), 50);
+}
 
-  // 2. Fetch recently updated public repositories independently
-  try {
-    const reposRes = await fetch('https://api.github.com/users/SoumyadeepPal2007/repos?sort=updated&per_page=6', { headers: ghHeaders });
-    if (!reposRes.ok) throw new Error(`Repos API ${reposRes.status}`);
-    const repos = await reposRes.json();
+function closePersonalAccessModal() {
+  const modal = document.getElementById('personal-access-modal');
+  if (!modal) return;
+  modal.hidden = true;
+  pendingPersonalTarget = null;
+  document.body.style.overflow = '';
+}
 
-    if (!Array.isArray(repos) || repos.length === 0) {
-      if (topLangEl) topLangEl.textContent = 'N/A';
-      reposContainer.innerHTML = '<div class="gh-status-message">No public repositories found right now.</div>';
-      return;
+function togglePersonalPasswordVisibility() {
+  const input = document.getElementById('personal-access-input');
+  const toggle = document.getElementById('personal-access-toggle');
+  if (!input || !toggle) return;
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  toggle.textContent = show ? 'Hide' : 'Show';
+}
+
+function submitPersonalAccessPassword(event) {
+  event.preventDefault();
+  const input = document.getElementById('personal-access-input');
+  const err = document.getElementById('personal-access-error');
+  if (!input) return;
+
+  if (input.value === PERSONAL_ACCESS_PW) {
+    sessionStorage.setItem(PERSONAL_ACCESS_KEY, 'true');
+    if (err) err.style.display = 'none';
+    const target = pendingPersonalTarget;
+    closePersonalAccessModal();
+    if (target) {
+      window.open(target, '_blank', 'noopener,noreferrer');
     }
-
-    const langCounts = {};
-    repos.forEach(r => {
-      if (r.language) {
-        langCounts[r.language] = (langCounts[r.language] || 0) + 1;
-      }
-    });
-    const topLang = Object.entries(langCounts).sort((a, b) => b[1] - a[1])[0];
-    if (topLangEl) {
-      topLangEl.textContent = topLang ? topLang[0] : 'N/A';
-    }
-
-    reposContainer.innerHTML = repos.map(repo => {
-      const updated = repo.updated_at
-        ? new Date(repo.updated_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
-        : 'Recently updated';
-      const desc = repo.description ? repo.description : 'Public repository on GitHub.';
-      const langBadge = repo.language ? `<span class="gh-lang-badge">${repo.language}</span>` : '';
-
-      return `
-        <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="gh-repo-card">
-          <div class="gh-repo-header">
-            <h3 class="gh-repo-name">${repo.name}</h3>
-            ${langBadge}
-          </div>
-          <p class="gh-repo-desc">${desc}</p>
-          <div class="gh-repo-meta">
-            <span>Updated ${updated}</span>
-            <span>&#9733; ${repo.stargazers_count || 0}</span>
-          </div>
-        </a>
-      `;
-    }).join('');
-  } catch (reposErr) {
-    console.warn('GitHub repos unavailable:', reposErr);
-    if (topLangEl) topLangEl.textContent = 'N/A';
-    reposContainer.innerHTML = fallbackHtml;
+  } else {
+    if (err) err.style.display = 'block';
+    input.focus();
   }
 }
 
-if (document.readyState !== 'loading') {
-  initGitHubActivity();
-}
+document.addEventListener('click', e => {
+  const modal = document.getElementById('personal-access-modal');
+  if (modal && !modal.hidden && e.target === modal) {
+    closePersonalAccessModal();
+  }
+});
 
 function openSuggestImprovement(projectName) {
   const contactSection = document.getElementById('contact');
