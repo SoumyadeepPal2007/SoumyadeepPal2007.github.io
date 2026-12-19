@@ -3299,4 +3299,49 @@ html[data-active-mode="recruiter"] .mobile-theme-wrapper,
   .fm-arch-arrow {
     transform: rotate(90deg);
   }
+
+  .normal-mode-cta-row {
+    flex-direction: column;
+  }
+
+  .normal-cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Normal Mode Only: Bottom Mode Switcher CTA */
+.normal-mode-cta {
+  padding: 2rem 0 3rem;
+}
+
+.normal-mode-cta-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.normal-cta-btn {
+  padding: 0.85rem 1.75rem !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  border-radius: 12px !important;
+}
+
+.normal-cta-recruiter {
+  border-color: rgba(251, 191, 36, 0.45) !important;
+  color: #fbbf24 !important;
+}
+
+.normal-cta-recruiter:hover {
+  background: rgba(251, 191, 36, 0.14) !important;
+  border-color: #fbbf24 !important;
+}
+
+[data-theme="light"] .normal-cta-recruiter {
+  color: #b45309 !important;
+  border-color: rgba(180, 83, 9, 0.4) !important;
 }
