@@ -3345,3 +3345,263 @@ html[data-active-mode="recruiter"] .mobile-theme-wrapper,
   color: #b45309 !important;
   border-color: rgba(180, 83, 9, 0.4) !important;
 }
+
+/* ==========================================================================
+   1. FLYING ACTIVE INDICATOR IN FIXED NAV DOCK
+   ========================================================================== */
+@media (min-width: 1081px) {
+  .nav-links-list {
+    position: relative;
+  }
+
+  .nav-active-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    pointer-events: none;
+    z-index: 0;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.2s ease;
+    will-change: transform, width;
+  }
+
+  .nav-links-list .nav-link {
+    position: relative;
+    z-index: 1;
+  }
+
+  .nav-links-list .nav-link.active {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ==========================================================================
+   2. BOTTOM MODE BUTTONS — ANIMATED RING & APPLE-STYLE FLUID BULGE
+   ========================================================================== */
+.normal-mode-cta-row {
+  gap: 1.25rem;
+}
+
+.normal-cta-btn {
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.35s ease !important;
+  will-change: transform;
+}
+
+.normal-cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 14px;
+  padding: 1.5px;
+  background: linear-gradient(120deg, #38bdf8, #fbbf24, #818cf8, #38bdf8);
+  background-size: 240% 240%;
+  animation: ctaRingFlow 4.5s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.75;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes ctaRingFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.normal-cta-btn:hover {
+  transform: scale(1.06) translateY(-2px);
+  box-shadow: 0 14px 32px rgba(56, 189, 248, 0.25);
+}
+
+.normal-mode-cta-row:has(.normal-cta-btn:hover) .normal-cta-btn:not(:hover) {
+  transform: scale(0.95);
+  opacity: 0.86;
+}
+
+/* ==========================================================================
+   3. MOVING INFORMATION TICKER IN HOME (NORMAL MODE ONLY)
+   ========================================================================== */
+.home-info-ticker-wrap {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto 1.5rem;
+  padding: 0 1rem;
+}
+
+.home-info-ticker-ring {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  padding: 0.42rem 0;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
+  box-shadow: 0 4px 18px rgba(249, 115, 22, 0.14);
+}
+
+.home-info-ticker-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: linear-gradient(90deg, #fbbf24, #f97316, #ef4444, #fbbf24);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+[data-theme="light"] .home-info-ticker-ring {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.home-info-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: homeTickerScroll 36s linear infinite;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.home-info-ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+  white-space: nowrap;
+}
+
+.ticker-item {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+}
+
+.ticker-sep {
+  color: #f97316;
+  font-weight: 800;
+}
+
+@keyframes homeTickerScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.hero-status-relocated {
+  margin: 0.85rem 0 1.25rem;
+  width: fit-content;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-info-ticker-track,
+  .normal-cta-btn::before {
+    animation: none;
+  }
+
+  .btn,
+  .social-btn,
+  .btn-project-github,
+  .btn-view-doc,
+  .btn-download-doc,
+  .btn-personal-message,
+  .btn-personal-use-only,
+  .cwo-detail-btn,
+  .cwo-suggest-btn,
+  .mode-btn,
+  .theme-toggle-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   UNIVERSAL APPLE-STYLE BUTTON BULGING & SUBTLE GLOW
+   ========================================================================== */
+.btn,
+.social-btn,
+.btn-project-github,
+.btn-view-doc,
+.btn-download-doc,
+.btn-personal-message,
+.btn-personal-use-only,
+.cwo-detail-btn,
+.cwo-suggest-btn,
+.mode-btn,
+.theme-toggle-btn,
+.btn-icon-download,
+.btn-business-card {
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease,
+              background-color 0.25s ease !important;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .btn:hover,
+  .social-btn:hover,
+  .btn-project-github:hover,
+  .btn-view-doc:hover,
+  .btn-download-doc:hover,
+  .btn-personal-message:hover,
+  .btn-personal-use-only:hover,
+  .cwo-detail-btn:hover,
+  .cwo-suggest-btn:hover,
+  .mode-btn:hover,
+  .theme-toggle-btn:hover,
+  .btn-icon-download:hover,
+  .btn-business-card:hover {
+    transform: scale(1.05) translateY(-1.5px);
+    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.22), 0 0 14px rgba(56, 189, 248, 0.14);
+  }
+
+  .hero-actions:has(> *:hover) > *:not(:hover),
+  .social-links-row:has(> *:hover) > *:not(:hover),
+  .cwo-actions:has(> *:hover) > *:not(:hover),
+  .document-actions:has(> *:hover) > *:not(:hover) {
+    transform: scale(0.96);
+  }
+}
+
+.btn:active,
+.social-btn:active,
+.btn-project-github:active,
+.btn-view-doc:active,
+.btn-download-doc:active,
+.btn-personal-message:active,
+.btn-personal-use-only:active,
+.cwo-detail-btn:active,
+.cwo-suggest-btn:active,
+.mode-btn:active,
+.theme-toggle-btn:active,
+.btn-icon-download:active,
+.btn-business-card:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   PREMIUM SECTION HEADING GLOW
+   ========================================================================== */
+.section-title,
+.hero-title {
+  text-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+}
+
+[data-theme="light"] .section-title,
+[data-theme="light"] .hero-title {
+  text-shadow: 0 0 16px rgba(2, 132, 199, 0.14);
+}

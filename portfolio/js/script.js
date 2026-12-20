@@ -249,18 +249,72 @@ function initScrollEffects() {
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
 
-  // Active section spy
+  // Flying rounded-square active indicator in desktop nav dock
+  const navList = document.querySelector('.nav-links-list');
+  let activePill = navList?.querySelector('.nav-active-pill');
+  if (navList && !activePill) {
+    activePill = document.createElement('span');
+    activePill.className = 'nav-active-pill';
+    activePill.setAttribute('aria-hidden', 'true');
+    navList.prepend(activePill);
+  }
+
+  function moveActivePill() {
+    if (!navList || !activePill || window.innerWidth <= 1080) return;
+    const activeLink = navList.querySelector('.nav-link.active');
+    if (!activeLink) {
+      activePill.style.opacity = '0';
+      return;
+    }
+    activePill.style.opacity = '1';
+    activePill.style.width = `${activeLink.offsetWidth}px`;
+    activePill.style.height = `${activeLink.offsetHeight}px`;
+    activePill.style.transform = `translate3d(${activeLink.offsetLeft}px, ${activeLink.offsetTop}px, 0)`;
+  }
+
+  let isProgrammaticScroll = false;
+  let scrollUnlockTimer = null;
+
+  function scheduleScrollUnlock() {
+    clearTimeout(scrollUnlockTimer);
+    scrollUnlockTimer = setTimeout(() => {
+      isProgrammaticScroll = false;
+    }, 150);
+  }
+
+  window.addEventListener('scroll', () => {
+    if (isProgrammaticScroll) {
+      scheduleScrollUnlock();
+    }
+  }, { passive: true });
+
+  // Active section spy (suppressed during programmatic click-scroll)
   const sectionObserver = new IntersectionObserver(entries => {
+    if (isProgrammaticScroll) return;
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       const id = entry.target.getAttribute('id');
       navLinks.forEach(link => {
         link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
       });
+      moveActivePill();
     });
   }, { root: null, rootMargin: '-20% 0px -60% 0px', threshold: 0 });
 
   sections.forEach(sec => sectionObserver.observe(sec));
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      isProgrammaticScroll = true;
+      scheduleScrollUnlock();
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+      moveActivePill();
+    });
+  });
+
+  window.addEventListener('resize', moveActivePill, { passive: true });
+  setTimeout(moveActivePill, 60);
 
   // Scroll-reveal
   const revealObserver = new IntersectionObserver((entries, observer) => {
